@@ -39,6 +39,11 @@
   .phone-note { display: none; font-weight: 600; margin-bottom: 16px; }
   @media (hover: none) and (pointer: coarse) { .phone-note { display: block; } }
 
+  /* Wider than the text column so the app's small text stays readable. */
+  .shot { margin: 0 0 56px; width: min(1160px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+  .shot figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px;
+              box-shadow: 0 20px 50px rgba(0,0,0,.25), 0 0 0 1px var(--line); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -75,6 +80,12 @@
     <p class="req">Free · 1.7 MB · macOS 14 Sonoma or later · Apple silicon Macs (M1 and newer)</p>
     <p class="req"><a href="#install">Opening it for the first time? Here's how →</a></p>
   </section>
+
+  <figure class="shot">
+    <img src="screenshot.png" width="1600" height="947"
+         alt="Byte Broom window showing 17.79 GB safe to remove, split into Gradle files, iPhone simulators, app caches, app leftovers, tool caches, npm cache and log files, each with a plain-language explanation and size.">
+    <figcaption>Shown on a developer's Mac. On yours, Byte Broom lists what your own apps have left behind.</figcaption>
+  </figure>
 
   <section>
     <h2>What it finds</h2>
