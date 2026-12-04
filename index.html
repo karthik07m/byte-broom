@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Broom: see what's inside System Data on your Mac</title>
+<meta name="description" content="Free Mac app that shows what fills the grey System Data bar, explains each item and marks what's safe to remove.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --card: #fff; --line: #e5e5ea;
+    --accent: #0071e3; --green: #1f9d55; --orange: #c46a00; --grey: #8e8e93;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111113; --fg: #f5f5f7; --muted: #a1a1a6; --card: #1c1c1f; --line: #2c2c30;
+            --accent: #2997ff; --green: #34c759; --orange: #ff9f0a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.08; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+
+  .hero { text-align: center; padding: 72px 0 64px; border: 0; }
+  .hero img { width: 128px; height: 128px; }
+  .lede { font-size: 21px; color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+         font-weight: 600; padding: 14px 30px; border-radius: 980px; font-size: 18px; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .req { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 24px; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
+         background: var(--card); border: 1px solid var(--line); border-radius: 980px; padding: 6px 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding-left: 28px; position: relative; margin-bottom: 10px; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+  ol.steps { padding-left: 22px; margin: 0 0 16px; }
+  ol.steps li { margin-bottom: 8px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details[open] summary { margin-bottom: 10px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line);
+         padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="hero">
+    <img src="icon.png" alt="Byte Broom app icon">
+    <h1>What's inside<br>“System Data”?</h1>
+    <p class="lede">Storage settings shows a big grey bar and never says what's in it. Byte Broom looks inside, explains each item in plain words, and marks what's safe to remove.</p>
+    <a class="btn" href="ByteBroom.dmg" download>Download Byte Broom</a>
+    <p class="req">Free · macOS 14 Sonoma or later · Apple silicon Macs (M1 and newer)</p>
+  </section>
+
+  <section>
+    <h2>What it finds</h2>
+    <div class="grid">
+      <div class="card"><h3>App caches &amp; logs</h3><p>Temporary files apps keep so they open faster. Apps make them again by themselves.</p></div>
+      <div class="card"><h3>Leftovers from deleted apps</h3><p>Data that apps leave behind in Application Support after you drag them to the Trash.</p></div>
+      <div class="card"><h3>Old iPhone backups</h3><p>Full copies of iPhones and iPads you may no longer own.</p></div>
+      <div class="card"><h3>Xcode &amp; simulators</h3><p>Build files, archives, device support files, and iPhone simulators you no longer use.</p></div>
+      <div class="card"><h3>Android, Docker &amp; tools</h3><p>Emulators, system images, Gradle, npm and command-line caches, and the Docker disk.</p></div>
+      <div class="card"><h3>Your large files</h3><p>Files over 50&nbsp;MB in Downloads, Desktop and Documents. Preview them before you decide.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>You stay in control</h2>
+    <div class="tags" aria-label="How items are marked">
+      <span class="tag"><span class="dot" style="background:var(--green)"></span>Safe to remove</span>
+      <span class="tag"><span class="dot" style="background:var(--orange)"></span>Check first</span>
+      <span class="tag"><span class="dot" style="background:var(--grey)"></span>Keep</span>
+    </div>
+    <ul class="check">
+      <li>Nothing is deleted until you confirm. Scanning only looks.</li>
+      <li>Removed files go to the Trash, so you can put them back. (Simulators are removed through Xcode's own tool so Xcode stays in sync.)</li>
+      <li>Shared files in /Library are moved by Finder, which asks for your Mac password first.</li>
+      <li>If macOS asks whether Byte Broom may look in a folder, you can say no and it skips that folder.</li>
+      <li>It never connects to the internet. Nothing about your Mac leaves your Mac.</li>
+    </ul>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>Open <strong>ByteBroom.dmg</strong> and drag Byte Broom into Applications.</li>
+      <li>Open Byte Broom from Applications.</li>
+    </ol>
+    <p class="muted">Byte Broom isn't notarized by Apple yet, so the first time you open it macOS will say it can't verify the app. Here's how to open it anyway:</p>
+    <details>
+      <summary>macOS 15 Sequoia or later</summary>
+      <ol class="steps">
+        <li>Open Byte Broom and click <strong>Done</strong> on the warning.</li>
+        <li>Go to <strong>System Settings → Privacy &amp; Security</strong> and scroll to the bottom.</li>
+        <li>Next to “Byte Broom was blocked”, click <strong>Open Anyway</strong>, then enter your password.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>macOS 14 Sonoma</summary>
+      <ol class="steps">
+        <li>In Applications, Control-click Byte Broom and choose <strong>Open</strong>.</li>
+        <li>Click <strong>Open</strong> in the dialog.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Still says “damaged”? (Terminal)</summary>
+      <p>Paste this into Terminal, press Return, then open the app again:</p>
+      <p><code>xattr -dr com.apple.quarantine "/Applications/Byte Broom.app"</code></p>
+    </details>
+    <p class="muted">You only need to do this once.</p>
+  </section>
+
+  <footer>Byte Broom 1.0</footer>
+
+</main>
+</body>
+</html>
